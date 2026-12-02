@@ -29,6 +29,20 @@ app.post("/meals", async function (req, res) {
   res.status(201).json({ roll: ROLL, name: req.body.name, plates: req.body.plates });
 });
 
+app.put("/meals/:name", async function (req, res) {
+  const result = await meals.updateOne(
+    { name: req.params.name },
+    { $set: { plates: req.body.plates } }
+  );
+
+  if (result.matchedCount === 0) {
+    res.status(404).json({ roll: ROLL, error: "That name is not on the list." });
+    return;
+  }
+
+  res.json({ roll: ROLL, name: req.params.name, plates: req.body.plates });
+});
+
 app.listen(3000, function () {
   console.log("Server on http://localhost:3000");
 });

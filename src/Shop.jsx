@@ -58,6 +58,17 @@ function Shop() {
     await finish(response);
   }
 
+  async function change() {
+    if (!nameIsGood() || !numberIsGood()) {
+      return;
+    }
+    const response = await fetch(MEALS + "/" + encodeURIComponent(name.trim()), {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ plates: Number(plates) })
+    });
+    await finish(response);
+  }
   return (
     <div>
       <header>
@@ -80,6 +91,7 @@ function Shop() {
           onChange={function (event) { setPlates(event.target.value); }}
         />
         <button onClick={add}>Add</button>
+        <button onClick={change}>Change</button>
 
         <p>{message}</p>
       </main>
