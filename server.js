@@ -24,6 +24,11 @@ app.get("/meals", async function (req, res) {
   res.json({ roll: ROLL, price: PRICE, plates: plates, money: plates * PRICE, meals: list });
 });
 
+app.post("/meals", async function (req, res) {
+  await meals.insertOne({ name: req.body.name, plates: req.body.plates });
+  res.status(201).json({ roll: ROLL, name: req.body.name, plates: req.body.plates });
+});
+
 app.listen(3000, function () {
   console.log("Server on http://localhost:3000");
 });
