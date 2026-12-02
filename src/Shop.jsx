@@ -69,6 +69,16 @@ function Shop() {
     });
     await finish(response);
   }
+
+  async function remove() {
+    if (!nameIsGood()) {
+      return;
+    }
+    const response = await fetch(MEALS + "/" + encodeURIComponent(name.trim()), {
+      method: "DELETE"
+    });
+    await finish(response);
+  }
   return (
     <div>
       <header>
@@ -92,6 +102,7 @@ function Shop() {
         />
         <button onClick={add}>Add</button>
         <button onClick={change}>Change</button>
+        <button onClick={remove}>Remove</button>
 
         <p>{message}</p>
       </main>

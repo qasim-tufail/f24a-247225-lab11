@@ -43,6 +43,17 @@ app.put("/meals/:name", async function (req, res) {
   res.json({ roll: ROLL, name: req.params.name, plates: req.body.plates });
 });
 
+app.delete("/meals/:name", async function (req, res) {
+  const result = await meals.deleteOne({ name: req.params.name });
+
+  if (result.deletedCount === 0) {
+    res.status(404).json({ roll: ROLL, error: "That name is not on the list." });
+    return;
+  }
+
+  res.json({ roll: ROLL, name: req.params.name });
+});
+
 app.listen(3000, function () {
   console.log("Server on http://localhost:3000");
 });
